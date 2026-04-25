@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit Cadet Pinball</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Windows 3D Pinball inspired</p>
+        <h1>Orbit Cadet Pinball</h1>
+        <p class="hero-copy">
+          昔のWindowsにあったあの雰囲気を、ブラウザでそのまま遊べる
+          レトロピンボールとして作り直しました。
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="machine">
+          <div class="hud">
+            <article class="stat-card">
+              <span class="stat-label">SCORE</span>
+              <strong id="scoreValue">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">BALLS</span>
+              <strong id="ballsValue">3</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">MULTI</span>
+              <strong id="multiplierValue">x1</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">BEST</span>
+              <strong id="bestValue">0</strong>
+            </article>
+          </div>
+
+          <div class="table-shell">
+            <canvas
+              id="table"
+              width="900"
+              height="1600"
+              aria-label="Orbit Cadet Pinball game board"
+            ></canvas>
+
+            <div class="overlay" id="overlay">
+              <div class="overlay-card">
+                <p class="overlay-kicker">ORBIT CADET</p>
+                <h2 id="overlayTitle">Press Start</h2>
+                <p id="overlayText">
+                  スペースキーでプランジャーを引き、左右キーでフリッパーを動かします。
+                </p>
+                <button id="startButton" type="button">Start Game</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-bar" aria-label="touch controls">
+            <button class="control-button" type="button" data-control="left">Left Flipper</button>
+            <button class="control-button launch-button" type="button" data-control="launch">Hold Launch</button>
+            <button class="control-button" type="button" data-control="right">Right Flipper</button>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>操作</h2>
+            <ul>
+              <li><kbd>Space</kbd> を長押ししてプランジャーをためる</li>
+              <li><kbd>←</kbd> / <kbd>A</kbd> で左フリッパー</li>
+              <li><kbd>→</kbd> / <kbd>D</kbd> で右フリッパー</li>
+              <li><kbd>P</kbd> で一時停止</li>
+              <li><kbd>Enter</kbd> で再スタート</li>
+            </ul>
+          </section>
+
+          <section class="panel">
+            <h2>ルール</h2>
+            <p>
+              上部レーンを全部光らせると倍率アップ。ターゲットを全点灯すると
+              ボーナス得点が入ります。残機が尽きる前にベストスコア更新を狙ってください。
+            </p>
+          </section>
+
+          <section class="panel">
+            <h2>ステータス</h2>
+            <p id="messageText">
+              準備完了。スタートしたらまずは上の3レーンを狙うのがおすすめです。
+            </p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
